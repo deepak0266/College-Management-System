@@ -13,7 +13,7 @@ function Kpi({ icon: Icon, label, value, tone = 'text-brand-600 bg-brand-50' }) 
     <div className="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70">
       <span className={`flex size-11 items-center justify-center rounded-full ${tone}`}><Icon className="size-5" aria-hidden /></span>
       <div>
-        <p className="font-mono text-2xl font-semibold text-slate-900">{value}</p>
+        <p className="text-2xl font-semibold text-slate-900 tabular-nums">{value}</p>
         <p className="text-xs text-slate-500">{label}</p>
       </div>
     </div>

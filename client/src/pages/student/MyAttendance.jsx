@@ -105,7 +105,7 @@ export default function MyAttendance() {
       <PageHeader title="My Attendance" subtitle="Current semester. Minimum 75% is required in every subject." />
       <div className="grid gap-6 lg:grid-cols-5">
         <Card title="Overall" className="lg:col-span-2">
-          <p className={`font-mono text-5xl font-semibold ${pctTone(data.overall)}`}>{data.overall}%</p>
+          <p className={`text-4xl font-semibold tabular-nums ${pctTone(data.overall)}`}>{data.overall}%</p>
           <p className="mt-1 text-sm text-slate-500">{data.present} of {data.total} lectures attended</p>
           <div className="mt-4"><ProgressBar value={data.overall} /></div>
           <p className="mt-4 text-sm text-slate-600">

@@ -42,8 +42,6 @@ export default function Login() {
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-slate-900 p-12 text-white lg:flex lg:flex-col lg:justify-between">
-        <div className="absolute -top-24 -right-24 size-96 rounded-full bg-brand-600/30 blur-3xl" />
-        <div className="absolute -bottom-32 -left-16 size-96 rounded-full bg-emerald-500/20 blur-3xl" />
         <div className="relative flex items-center gap-3">
           <div className="flex size-11 items-center justify-center rounded-xl bg-brand-500">
             <GraduationCap className="size-6" aria-hidden />

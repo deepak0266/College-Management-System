@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { AlertTriangle, CalendarX2, ArrowRight, Sparkles } from 'lucide-react';
+import { AlertTriangle, CalendarX2, ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
-  Area, AreaChart, CartesianGrid, Cell, Pie, PieChart, PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart,
+  Area, AreaChart, CartesianGrid, PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart,
   ResponsiveContainer, Tooltip, XAxis, YAxis, Legend,
 } from 'recharts';
 import useFetch from '../../lib/useFetch';
@@ -10,9 +10,14 @@ import { Badge, Card, EmptyState, ErrorBox, Spinner } from '../../components/ui'
 import { gradeTone } from '../../components/StudentProfileView';
 import { NoticeList } from '../Notices';
 
-function greeting() {
-  const h = new Date().getHours();
-  return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+function Stat({ label, value, sub, warn }) {
+  return (
+    <div className="px-5 py-4">
+      <p className="text-sm text-slate-500">{label}</p>
+      <p className={`mt-1 text-2xl font-semibold tabular-nums ${warn ? 'text-red-700' : 'text-slate-900'}`}>{value}</p>
+      {sub && <p className="mt-0.5 text-xs text-slate-500">{sub}</p>}
+    </div>
+  );
 }
 
 export default function StudentDashboard() {
@@ -22,45 +27,28 @@ export default function StudentDashboard() {
 
   const { student, attendance, cgpa, sgpaTrend, currentMarks, subjectSnapshot, recentAbsences, notices } = data;
   const low = attendance.overall < 75;
-  const ring = [{ value: attendance.overall }, { value: 100 - attendance.overall }];
   // Lectures needed in a row to get back to 75%: (present + x) / (total + x) >= 0.75
   const needed = low ? Math.ceil((0.75 * attendance.total - attendance.present) / 0.25) : 0;
 
   return (
     <div className="space-y-6">
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-600 to-fuchsia-600 p-6 text-white shadow-lg sm:p-8">
-        <div className="absolute -top-16 -right-16 size-64 rounded-full bg-white/10 blur-2xl" />
-        <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="flex items-center gap-1.5 text-sm text-brand-100"><Sparkles className="size-4" aria-hidden /> {greeting()}</p>
-            <h1 className="mt-1 text-3xl font-bold">{student.name}</h1>
-            <p className="mt-1 text-brand-100"><span className="font-mono">{student.rollNo}</span> · {className(student.classRoom)} · Semester {student.classRoom.semester}</p>
-          </div>
-          <div className="flex gap-4">
-            <div className="rounded-2xl bg-white/15 px-5 py-4 text-center backdrop-blur">
-              <p className="text-xs text-brand-100 uppercase">CGPA</p>
-              <p className="font-mono text-3xl font-semibold">{cgpa.toFixed(2)}</p>
-            </div>
-            <div className="relative size-24 rounded-2xl bg-white/15 backdrop-blur">
-              <ResponsiveContainer>
-                <PieChart>
-                  <Pie data={ring} dataKey="value" innerRadius="70%" outerRadius="88%" startAngle={90} endAngle={-270} stroke="none">
-                    <Cell fill={low ? '#fca5a5' : '#ffffff'} />
-                    <Cell fill="rgba(255,255,255,0.2)" />
-                  </Pie>
-                </PieChart>
-              </ResponsiveContainer>
-              <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="font-mono text-lg font-semibold">{Math.round(attendance.overall)}%</span>
-                <span className="text-[10px] text-brand-100">attendance</span>
-              </div>
-            </div>
-          </div>
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">{student.name}</h1>
+          <p className="mt-1 text-sm text-slate-500"><span className="tabular-nums">{student.rollNo}</span> · {className(student.classRoom)} · Semester {student.classRoom.semester}</p>
         </div>
-      </section>
+        <Link to="/student/results" className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:text-brand-700">My results <ArrowUpRight className="size-4" aria-hidden /></Link>
+      </div>
+
+      <div className="grid grid-cols-2 divide-slate-200 rounded-xl border border-slate-200 sm:grid-cols-4 sm:divide-x">
+        <Stat label="Attendance" value={`${Math.round(attendance.overall)}%`} warn={low} />
+        <Stat label="Lectures attended" value={`${attendance.present}/${attendance.total}`} />
+        <Stat label="CGPA" value={cgpa.toFixed(2)} />
+        <Stat label="Status" value={low ? 'Below 75%' : 'On track'} warn={low} />
+      </div>
 
       {low && (
-        <div className="flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700" role="alert">
+        <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700" role="alert">
           <AlertTriangle className="mt-0.5 size-5 shrink-0" aria-hidden />
           <p>Your attendance is below 75%. Attend the next <b>{needed}</b> lectures without a break to get back to 75%.</p>
         </div>
@@ -84,7 +72,7 @@ export default function StudentDashboard() {
             </div>
           ) : <EmptyState title="No subjects yet" />}
         </Card>
-        <Card title="SGPA journey" className="lg:col-span-2">
+        <Card title="SGPA by semester" className="lg:col-span-2">
           {sgpaTrend.length ? (
             <div className="h-72">
               <ResponsiveContainer>
@@ -115,7 +103,7 @@ export default function StudentDashboard() {
                 <li key={m._id}>
                   <div className="mb-1 flex items-center justify-between gap-2 text-sm">
                     <span className="truncate text-slate-700">{m.subject.name}</span>
-                    <span className="flex items-center gap-2"><span className="font-mono text-slate-500">{m.total}</span><Badge tone={gradeTone(m.grade)}>{m.grade}</Badge></span>
+                    <span className="flex items-center gap-2"><span className="tabular-nums text-slate-500">{m.total}</span><Badge tone={gradeTone(m.grade)}>{m.grade}</Badge></span>
                   </div>
                   <div className="h-1.5 rounded-full bg-slate-100"><div className="h-full rounded-full bg-brand-500" style={{ width: `${m.total}%` }} /></div>
                 </li>

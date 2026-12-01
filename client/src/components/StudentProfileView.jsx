@@ -51,7 +51,7 @@ export default function StudentProfileView({ data }) {
   return (
     <div className="space-y-6">
       <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="h-20 bg-gradient-to-r from-brand-600 via-brand-500 to-brand-400" />
+        <div className="h-16 bg-brand-600" />
         <div className="px-5 pb-5">
           <div className="-mt-10 flex flex-col gap-4 sm:flex-row sm:items-end">
             <div className="flex size-20 items-center justify-center rounded-2xl border-4 border-white bg-brand-100 text-2xl font-bold text-brand-700 shadow">{initials(student.name)}</div>

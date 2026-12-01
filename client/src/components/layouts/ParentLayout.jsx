@@ -24,7 +24,7 @@ function AccountMenu() {
   return (
     <div className="relative" ref={ref}>
       <button onClick={() => setOpen(!open)} aria-expanded={open} aria-haspopup="menu" className="flex items-center gap-2 rounded-full p-1 pr-2 hover:bg-slate-100">
-        <span className="flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-orange-500 text-sm font-semibold text-white">{initials(user.name)}</span>
+        <span className="flex size-9 items-center justify-center rounded-full bg-brand-600 text-sm font-semibold text-white">{initials(user.name)}</span>
         <span className="hidden text-left sm:block">
           <span className="block text-sm leading-tight font-medium text-slate-900">{user.name.split(' ')[0]}</span>
           <span className="block font-mono text-xs leading-tight text-slate-500">{user.phone || user.email}</span>

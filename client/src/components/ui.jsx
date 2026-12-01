@@ -68,13 +68,13 @@ const TONES = {
 
 export function StatCard({ icon: Icon, label, value, sub, tone = 'brand' }) {
   return (
-    <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5">
       <div className={`flex size-12 shrink-0 items-center justify-center rounded-xl ${TONES[tone]}`}>
         <Icon className="size-6" aria-hidden />
       </div>
       <div className="min-w-0">
         <p className="text-sm text-slate-500">{label}</p>
-        <p className="font-mono text-2xl font-semibold text-slate-900">{value}</p>
+        <p className="text-2xl font-semibold text-slate-900 tabular-nums">{value}</p>
         {sub && <p className="truncate text-xs text-slate-500">{sub}</p>}
       </div>
     </div>

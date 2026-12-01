@@ -14,7 +14,7 @@ function Stat({ label, value, sub }) {
   return (
     <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70">
       <p className="text-xs text-slate-500">{label}</p>
-      <p className="font-mono text-2xl font-semibold text-slate-900">{value}</p>
+      <p className="text-2xl font-semibold text-slate-900 tabular-nums">{value}</p>
       {sub && <p className="text-xs text-slate-500">{sub}</p>}
     </div>
   );

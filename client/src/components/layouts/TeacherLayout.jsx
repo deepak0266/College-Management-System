@@ -29,7 +29,7 @@ export default function TeacherLayout() {
       <div className="px-5 py-5">
         <Logo subtitle="Faculty workspace" />
       </div>
-      <div className="mx-4 mb-4 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-700 p-4 text-white">
+      <div className="mx-4 mb-4 rounded-xl bg-brand-700 p-4 text-white">
         <p className="text-xs text-brand-100">{today()}</p>
         <p className="mt-1 font-semibold">{profile?.department || 'Faculty'}</p>
         <Link to="/teacher/attendance" onClick={() => setOpen(false)} className="mt-3 flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-white/15 text-sm font-medium hover:bg-white/25">
@@ -75,7 +75,7 @@ export default function TeacherLayout() {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-brand-50/60 to-slate-50 lg:pl-72">
+    <div className="min-h-screen bg-slate-50 lg:pl-72">
       <aside className="fixed inset-y-0 left-0 hidden w-72 lg:block">{sidebar}</aside>
       {open && (
         <div className="fixed inset-0 z-40 lg:hidden">
